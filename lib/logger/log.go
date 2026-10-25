@@ -16,6 +16,7 @@ package logger
 
 import (
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/openGemini/openGemini/lib/config"
@@ -63,7 +64,7 @@ func InitLogger(conf config.Logger) {
 	}
 	util.SetLogger(logger)
 	crypto.SetLogger(logger)
-	fmt.Printf("%s init logger, conf: %+v\n", time.Now().String(), conf)
+	fmt.Fprintf(os.Stderr, "%s init logger, conf: %+v\n", time.Now().String(), conf)
 }
 
 func GetLogger() *zap.Logger {
